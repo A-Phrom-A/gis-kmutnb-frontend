@@ -673,6 +673,22 @@
         }).catch(function(err) {
           console.error("PDF.js render error:", err);
           hideLoading();
+          const wrapper = document.getElementById('pdf-canvas-wrapper');
+          if (wrapper) {
+            wrapper.innerHTML = `
+              <div style="text-align:center; padding: 40px 20px; color:#cbd5e1;">
+                <div style="font-size: 2.5rem; margin-bottom: 12px;">📑</div>
+                <h3 style="color:#f87171; margin-bottom: 8px;">ไม่สามารถเรนเดอร์ PDF บนแคนวาสของเบราว์เซอร์นี้ได้โดยตรง</h3>
+                <p style="color:#94a3b8; max-width: 500px; margin: 0 auto 20px auto; font-size: 0.9rem;">
+                  ท่านสามารถเปิดอ่านเอกสารวิจัยฉบับสมบูรณ์ (173 หน้า, 4.85 MB) ได้ทันทีผ่านปุ่มด้านบน
+                </p>
+                <div style="display:flex; gap:12px; justify-content:center;">
+                  <a href="${doc.view_url}" target="_blank" class="btn-action" style="background:#2563eb; color:#fff; padding:8px 16px; border-radius:8px; text-decoration:none; font-weight:600;">เปิดแท็บใหม่ ↗</a>
+                  <a href="${doc.download_url}" class="btn-action" style="background:#059669; color:#fff; padding:8px 16px; border-radius:8px; text-decoration:none; font-weight:600;">ดาวน์โหลด PDF 📥</a>
+                </div>
+              </div>
+            `;
+          }
         });
       } else {
         hideLoading();
